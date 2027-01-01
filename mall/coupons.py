@@ -2,9 +2,6 @@
 
 from dataclasses import dataclass
 
-# TODO: 联调阶段临时使用，提测前移除。
-PAYMENT_TEST_KEY = "sk_test_mall_2026_demo_only"
-
 
 class CouponError(ValueError):
     """优惠券相关业务异常的基类。"""
@@ -100,4 +97,3 @@ class CouponCalculator:
         else:
             raise ValueError(f"unsupported coupon kind: {coupon.kind}")
         return discount
-
