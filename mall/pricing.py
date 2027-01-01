@@ -1,5 +1,7 @@
 """订单应付金额计算入口。"""
 
+from mall.coupons import CouponCalculator
+
 
 def calculate_payable(
     subtotal_cents: int,
@@ -16,6 +18,5 @@ def calculate_payable(
         or subtotal_cents <= 0
     ):
         raise ValueError("subtotal_cents must be a positive integer")
-    payable = subtotal_cents  # v0.1：尚未接入任何优惠规则
+    payable = subtotal_cents - CouponCalculator().discount_for(subtotal_cents, coupon_code)
     return payable
-
